@@ -1,0 +1,56 @@
+@prefix ex: <https://ontology-firewall.example.org/refund/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Customer Refund Ontology
+
+ex:RefundRequest a owl:Class ;
+    rdfs:label "Refund Request" ;
+    rdfs:comment "Customer refund request" .
+
+ex:Customer a owl:Class ;
+    rdfs:label "Customer" ;
+    rdfs:comment "Customer entity" .
+
+ex:Transaction a owl:Class ;
+    rdfs:label "Transaction" ;
+    rdfs:comment "Original purchase transaction" .
+
+ex:FraudFlag a owl:Class ;
+    rdfs:label "Fraud Flag" ;
+    rdfs:comment "Fraud indicator" .
+
+ex:RefundPolicy a owl:Class ;
+    rdfs:label "Refund Policy" ;
+    rdfs:comment "Refund policy rules" .
+
+# Properties
+ex:customerTier a owl:DatatypeProperty ;
+    rdfs:domain ex:Customer ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Gold, Silver, Bronze" .
+
+ex:refundAmount a owl:DatatypeProperty ;
+    rdfs:domain ex:RefundRequest ;
+    rdfs:range xsd:decimal .
+
+ex:fraudScore a owl:DatatypeProperty ;
+    rdfs:domain ex:FraudFlag ;
+    rdfs:range xsd:decimal .
+    
+ex:daysSincePurchase a owl:DatatypeProperty ;
+    rdfs:domain ex:Transaction ;
+    rdfs:range xsd:integer .
+
+ex:restockingFee a owl:DatatypeProperty ;
+    rdfs:domain ex:RefundRequest ;
+    rdfs:range xsd:decimal .
+
+# Actions
+ex:ProcessRefund a owl:Class ;
+    rdfs:label "Process Refund" .
+
+ex:ApproveRefund a owl:Class ;
+    rdfs:label "Approve Refund" .

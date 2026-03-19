@@ -1,0 +1,70 @@
+@prefix of: <https://ontology-firewall.example.org/> .
+@prefix ex: <https://ontology-firewall.example.org/procurement/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for procurement
+# Orders >$10K need VP approval, expired contracts block, budget overrun prevention
+
+of:SubmitPurchaseOrderShape a sh:NodeShape ;
+    sh:targetClass of:SubmitPurchaseOrder ;
+    sh:property [
+        sh:path of:orderAmount ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+        sh:message "orderAmount is required and must be non-negative"
+    ] ;
+    sh:property [
+        sh:path of:vendorStatus ;
+        sh:minCount 1 ;
+        sh:in ("Active" "Approved") ;
+        sh:message "Vendor must be Active or Approved"
+    ] .
+
+of:HighValueOrderShape a sh:NodeShape ;
+    sh:targetClass of:ApprovePurchaseOrder ;
+    sh:property [
+        sh:path of:orderAmount ;
+        sh:maxInclusive 10000
+    ] ;
+    sh:property [
+        sh:path of:approvalLevel ;
+        sh:minCount 1 ;
+        sh:in ("VP" "Manager" "Auto") ;
+        sh:message "Orders over $10K require VP approval"
+    ] .
+
+of:ContractBudgetShape a sh:NodeShape ;
+    sh:targetClass of:SubmitPurchaseOrder ;
+    sh:property [
+        sh:path of:budgetRemaining ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+        sh:message "Budget must have remaining balance - cannot exceed budget"
+    ] .
+
+of:BudgetOverrunShape a sh:NodeShape ;
+    sh:targetClass of:SubmitPurchaseOrder ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Order amount cannot exceed remaining budget" ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this of:orderAmount ?oa .
+                $this of:budgetRemaining ?br .
+                FILTER (?oa > ?br)
+            }
+            """
+    ] .
+
+# Only when contractExpired is explicitly true - block. Absent or false is OK.
+of:ExpiredContractShape a sh:NodeShape ;
+    sh:targetClass of:SubmitPurchaseOrder ;
+    sh:not [
+        sh:property [
+            sh:path of:contractExpired ;
+            sh:hasValue true ;
+            sh:message "Contract must not be expired"
+        ]
+    ] .

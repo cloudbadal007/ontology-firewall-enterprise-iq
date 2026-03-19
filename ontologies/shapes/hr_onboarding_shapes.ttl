@@ -1,0 +1,40 @@
+@prefix of: <https://ontology-firewall.example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for HR onboarding
+# Contractors can't get admin access, background check must complete before system access
+
+of:ProvisionAccessShape a sh:NodeShape ;
+    sh:targetClass of:ProvisionAccess ;
+    sh:property [
+        sh:path of:employmentType ;
+        sh:minCount 1 ;
+        sh:in ("Full-time" "Part-time" "Contractor") ;
+        sh:message "employmentType is required"
+    ] ;
+    sh:property [
+        sh:path of:clearanceLevel ;
+        sh:minCount 1 ;
+        sh:in ("Admin" "Standard" "ReadOnly") ;
+        sh:message "clearanceLevel must be valid"
+    ] .
+
+of:ContractorNoAdminShape a sh:NodeShape ;
+    sh:target [ sh:property [ sh:path of:employmentType ; sh:hasValue "Contractor" ] ] ;
+    sh:not [
+        sh:property [
+            sh:path of:clearanceLevel ;
+            sh:hasValue "Admin" ;
+            sh:message "Contractors cannot receive Admin access"
+        ]
+    ] .
+
+of:BackgroundCheckCompleteShape a sh:NodeShape ;
+    sh:targetClass of:ProvisionAccess ;
+    sh:property [
+        sh:path of:backgroundCheckStatus ;
+        sh:minCount 1 ;
+        sh:hasValue "Complete" ;
+        sh:message "Background check must complete before system access"
+    ] .

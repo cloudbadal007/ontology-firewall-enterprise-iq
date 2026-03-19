@@ -1,0 +1,7 @@
+flowchart LR
+    MCP[MCP Client] -->|tools/call| B[MCP Bridge]
+    B --> F[Firewall]
+    F --> V[Validator]
+    V --> R{Result}
+    R -->|ALLOWED| T[Tool Execution]
+    R -->|BLOCKED| E[Error Response]

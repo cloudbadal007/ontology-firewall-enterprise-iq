@@ -1,0 +1,58 @@
+@prefix ex: <https://ontology-firewall.example.org/procurement/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Enterprise Procurement Ontology
+
+ex:PurchaseOrder a owl:Class ;
+    rdfs:label "Purchase Order" ;
+    rdfs:comment "Enterprise purchase order" .
+
+ex:Vendor a owl:Class ;
+    rdfs:label "Vendor" ;
+    rdfs:comment "Supplier or vendor" .
+
+ex:ApprovalWorkflow a owl:Class ;
+    rdfs:label "Approval Workflow" ;
+    rdfs:comment "Approval chain for purchases" .
+
+ex:BudgetAllocation a owl:Class ;
+    rdfs:label "Budget Allocation" ;
+    rdfs:comment "Budget allocation for spend" .
+
+ex:Contract a owl:Class ;
+    rdfs:label "Contract" ;
+    rdfs:comment "Vendor contract" .
+
+# Properties
+ex:orderAmount a owl:DatatypeProperty ;
+    rdfs:domain ex:PurchaseOrder ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Order amount in currency" .
+
+ex:vendorStatus a owl:DatatypeProperty ;
+    rdfs:domain ex:Vendor ;
+    rdfs:range xsd:string .
+
+ex:approvalLevel a owl:DatatypeProperty ;
+    rdfs:domain ex:ApprovalWorkflow ;
+    rdfs:range xsd:string ;
+    rdfs:comment "VP, Manager, Auto" .
+
+ex:budgetRemaining a owl:DatatypeProperty ;
+    rdfs:domain ex:BudgetAllocation ;
+    rdfs:range xsd:decimal .
+
+ex:contractExpiry a owl:DatatypeProperty ;
+    rdfs:domain ex:Contract ;
+    rdfs:range xsd:date ;
+    rdfs:comment "Contract expiration date" .
+
+# Actions
+ex:SubmitPurchaseOrder a owl:Class ;
+    rdfs:label "Submit Purchase Order" .
+
+ex:ApprovePurchaseOrder a owl:Class ;
+    rdfs:label "Approve Purchase Order" .

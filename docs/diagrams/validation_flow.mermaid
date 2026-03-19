@@ -1,0 +1,9 @@
+flowchart TD
+    A[Agent Action] --> B[to_rdf]
+    B --> C[Data Graph]
+    C --> D[SHACL Validate]
+    D --> E{Violations?}
+    E -->|None| F[ALLOWED]
+    E -->|Yes| G[BLOCKED]
+    F --> H[Audit Entry]
+    G --> H

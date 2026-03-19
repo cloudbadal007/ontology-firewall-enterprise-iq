@@ -1,0 +1,61 @@
+@prefix ex: <https://ontology-firewall.example.org/finops/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# FinOps Cloud Cost Management Ontology
+
+ex:CloudResource a owl:Class ;
+    rdfs:label "Cloud Resource" ;
+    rdfs:comment "Cloud infrastructure resource" .
+
+ex:CostAllocation a owl:Class ;
+    rdfs:label "Cost Allocation" ;
+    rdfs:comment "Cost allocation tag" .
+
+ex:Budget a owl:Class ;
+    rdfs:label "Budget" ;
+    rdfs:comment "Budget limit" .
+
+ex:CostAnomaly a owl:Class ;
+    rdfs:label "Cost Anomaly" ;
+    rdfs:comment "Cost anomaly detection" .
+
+ex:OptimizationRecommendation a owl:Class ;
+    rdfs:label "Optimization Recommendation" ;
+    rdfs:comment "Cost optimization suggestion" .
+
+# Properties
+ex:resourceType a owl:DatatypeProperty ;
+    rdfs:domain ex:CloudResource ;
+    rdfs:range xsd:string .
+
+ex:monthlyCost a owl:DatatypeProperty ;
+    rdfs:domain ex:CloudResource ;
+    rdfs:range xsd:decimal .
+
+ex:budgetLimit a owl:DatatypeProperty ;
+    rdfs:domain ex:Budget ;
+    rdfs:range xsd:decimal .
+
+ex:anomalyScore a owl:DatatypeProperty ;
+    rdfs:domain ex:CostAnomaly ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Percentage above baseline" .
+
+ex:ownerTeam a owl:DatatypeProperty ;
+    rdfs:domain ex:CloudResource ;
+    rdfs:range xsd:string .
+
+ex:hasCostTag a owl:DatatypeProperty ;
+    rdfs:domain ex:CloudResource ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Whether resource has cost allocation tags" .
+
+# Actions
+ex:ApproveProvisioning a owl:Class ;
+    rdfs:label "Approve Provisioning" .
+
+ex:FreezeResource a owl:Class ;
+    rdfs:label "Freeze Resource" .

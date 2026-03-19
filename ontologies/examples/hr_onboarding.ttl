@@ -1,0 +1,58 @@
+@prefix ex: <https://ontology-firewall.example.org/hr/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# HR Employee Onboarding Ontology
+
+ex:Employee a owl:Class ;
+    rdfs:label "Employee" ;
+    rdfs:comment "Employee or contractor" .
+
+ex:OnboardingWorkflow a owl:Class ;
+    rdfs:label "Onboarding Workflow" ;
+    rdfs:comment "Onboarding process" .
+
+ex:BackgroundCheck a owl:Class ;
+    rdfs:label "Background Check" ;
+    rdfs:comment "Background verification" .
+
+ex:EquipmentRequest a owl:Class ;
+    rdfs:label "Equipment Request" ;
+    rdfs:comment "Hardware/equipment request" .
+
+ex:AccessProvisioning a owl:Class ;
+    rdfs:label "Access Provisioning" ;
+    rdfs:comment "System access provisioning" .
+
+# Properties
+ex:employmentType a owl:DatatypeProperty ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Full-time, Contractor, Part-time" .
+
+ex:clearanceLevel a owl:DatatypeProperty ;
+    rdfs:domain ex:AccessProvisioning ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Admin, Standard, ReadOnly" .
+
+ex:startDate a owl:DatatypeProperty ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:date .
+
+ex:managerApproved a owl:DatatypeProperty ;
+    rdfs:domain ex:OnboardingWorkflow ;
+    rdfs:range xsd:boolean .
+
+ex:backgroundCheckStatus a owl:DatatypeProperty ;
+    rdfs:domain ex:BackgroundCheck ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Pending, Complete, Failed" .
+
+# Actions
+ex:ProvisionAccess a owl:Class ;
+    rdfs:label "Provision Access" .
+
+ex:RequestEquipment a owl:Class ;
+    rdfs:label "Request Equipment" .

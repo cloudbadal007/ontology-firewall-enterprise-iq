@@ -1,0 +1,40 @@
+@prefix of: <https://ontology-firewall.example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# SHACL shapes for benefits eligibility
+# Key: ApproveBenefit requires applicantStatus IN (Enrolled, Renewed) - NOT Active (in-progress)
+
+of:ApproveBenefitShape a sh:NodeShape ;
+    sh:targetClass of:ApproveBenefit ;
+    sh:description "ApproveBenefit action requires applicant to be Enrolled or Renewed, not Active (in-progress)" ;
+    
+    sh:property [
+        sh:path of:applicantStatus ;
+        sh:minCount 1 ;
+        sh:message "applicantStatus is required for benefit approval" ;
+        sh:in ("Enrolled" "Renewed") ;
+        sh:description "Status must be Enrolled or Renewed - Active means in-progress, not approved"
+    ] ;
+    
+    sh:property [
+        sh:path of:incomeVerified ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:message "Income must be verified before approval"
+    ] ;
+    
+    sh:property [
+        sh:path of:annualIncome ;
+        sh:minCount 1 ;
+        sh:maxInclusive 30000 ;
+        sh:message "SNAP income threshold: annualIncome must not exceed limit"
+    ] ;
+    
+    sh:property [
+        sh:path of:enrollmentComplete ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Enrollment workflow must be complete before approval"
+    ] .

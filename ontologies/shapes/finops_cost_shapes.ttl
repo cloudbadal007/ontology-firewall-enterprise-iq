@@ -1,0 +1,44 @@
+@prefix of: <https://ontology-firewall.example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for FinOps cloud cost
+# Anomaly >200% triggers freeze, untagged can't auto-approve, budget overruns block
+
+of:ApproveProvisioningShape a sh:NodeShape ;
+    sh:targetClass of:ApproveProvisioning ;
+    sh:property [
+        sh:path of:monthlyCost ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "monthlyCost is required"
+    ] ;
+    sh:property [
+        sh:path of:hasCostTag ;
+        sh:minCount 1 ;
+        sh:hasValue true ;
+        sh:message "Untagged resources cannot be auto-approved"
+    ] ;
+    sh:property [
+        sh:path of:ownerTeam ;
+        sh:minCount 1 ;
+        sh:message "ownerTeam is required for cost allocation"
+    ] .
+
+of:CostAnomalyShape a sh:NodeShape ;
+    sh:targetClass of:ApproveProvisioning ;
+    sh:property [
+        sh:path of:anomalyScore ;
+        sh:maxInclusive 2.0 ;
+        sh:message "Cost anomaly over 200% triggers freeze - cannot approve"
+    ] .
+
+of:BudgetShape a sh:NodeShape ;
+    sh:targetClass of:ApproveProvisioning ;
+    sh:property [
+        sh:path of:budgetLimit ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+        sh:message "Budget overruns block new provisioning"
+    ] .

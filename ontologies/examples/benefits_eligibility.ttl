@@ -1,0 +1,79 @@
+@prefix ex: <https://ontology-firewall.example.org/benefits/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Government Benefits Eligibility Ontology
+# Supports the "contextually insane agent" scenario: Active = in-progress, NOT enrolled
+
+ex:BenefitApplication a owl:Class ;
+    rdfs:label "Benefit Application" ;
+    rdfs:comment "An application for government benefits (SNAP, Medicaid, etc.)" .
+
+ex:Applicant a owl:Class ;
+    rdfs:label "Applicant" ;
+    rdfs:comment "Person applying for benefits" .
+
+ex:BenefitProgram a owl:Class ;
+    rdfs:label "Benefit Program" ;
+    rdfs:comment "Program type (SNAP, Medicaid, TANF)" .
+
+ex:EligibilityDetermination a owl:Class ;
+    rdfs:label "Eligibility Determination" ;
+    rdfs:comment "Official determination of eligibility" .
+
+ex:EnrollmentWorkflow a owl:Class ;
+    rdfs:label "Enrollment Workflow" ;
+    rdfs:comment "Workflow tracking enrollment completion" .
+
+# Status values - CRITICAL: Active means in-progress, NOT enrolled
+ex:InProgress a owl:NamedIndividual ;
+    rdfs:label "In Progress" .
+
+ex:Enrolled a owl:NamedIndividual ;
+    rdfs:label "Enrolled" .
+
+ex:Renewed a owl:NamedIndividual ;
+    rdfs:label "Renewed" .
+
+ex:Suspended a owl:NamedIndividual ;
+    rdfs:label "Suspended" .
+
+ex:Terminated a owl:NamedIndividual ;
+    rdfs:label "Terminated" .
+
+# Properties
+ex:applicantStatus a owl:DatatypeProperty ;
+    rdfs:domain ex:BenefitApplication ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Status: InProgress, Enrolled, Renewed, Suspended, Terminated" .
+
+ex:incomeVerified a owl:DatatypeProperty ;
+    rdfs:domain ex:BenefitApplication ;
+    rdfs:range xsd:boolean .
+
+ex:householdSize a owl:DatatypeProperty ;
+    rdfs:domain ex:BenefitApplication ;
+    rdfs:range xsd:integer .
+
+ex:annualIncome a owl:DatatypeProperty ;
+    rdfs:domain ex:BenefitApplication ;
+    rdfs:range xsd:decimal .
+
+ex:benefitProgram a owl:ObjectProperty ;
+    rdfs:domain ex:BenefitApplication ;
+    rdfs:range ex:BenefitProgram .
+
+ex:enrollmentComplete a owl:DatatypeProperty ;
+    rdfs:domain ex:EnrollmentWorkflow ;
+    rdfs:range xsd:boolean .
+
+ex:determinationDate a owl:DatatypeProperty ;
+    rdfs:domain ex:EligibilityDetermination ;
+    rdfs:range xsd:dateTime .
+
+# Action: Approve benefit - only valid when status is Enrolled or Renewed
+ex:ApproveBenefit a owl:Class ;
+    rdfs:label "Approve Benefit Action" ;
+    rdfs:comment "Action to approve a benefit application - requires Enrolled or Renewed status" .

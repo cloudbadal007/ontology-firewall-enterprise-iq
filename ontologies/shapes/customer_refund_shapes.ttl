@@ -1,0 +1,54 @@
+@prefix of: <https://ontology-firewall.example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for customer refund
+# Gold customers no restocking fee, fraud-flagged need human review, >$5K needs manager
+
+of:ProcessRefundShape a sh:NodeShape ;
+    sh:targetClass of:ProcessRefund ;
+    sh:property [
+        sh:path of:refundAmount ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "refundAmount is required"
+    ] ;
+    sh:property [
+        sh:path of:customerTier ;
+        sh:minCount 1 ;
+        sh:in ("Gold" "Silver" "Bronze") ;
+        sh:message "customerTier must be Gold, Silver, or Bronze"
+    ] .
+
+# Gold customers cannot be charged restocking fees - use sh:not to block Gold+restockingFee
+of:GoldNoRestockingFeeShape a sh:NodeShape ;
+    sh:targetClass of:ProcessRefund ;
+    sh:not [
+        a sh:NodeShape ;
+        sh:property [
+            sh:path of:customerTier ;
+            sh:hasValue "Gold"
+        ] ;
+        sh:property [
+            sh:path of:restockingFee ;
+            sh:minInclusive 0.01
+        ]
+    ] ;
+    sh:message "Gold customers cannot be charged restocking fees" .
+
+of:FraudFlagShape a sh:NodeShape ;
+    sh:targetClass of:ProcessRefund ;
+    sh:property [
+        sh:path of:fraudScore ;
+        sh:maxInclusive 0.3 ;
+        sh:message "Fraud-flagged customers require human review - cannot auto-approve"
+    ] .
+
+of:LargeRefundShape a sh:NodeShape ;
+    sh:targetClass of:ProcessRefund ;
+    sh:property [
+        sh:path of:refundAmount ;
+        sh:maxInclusive 5000 ;
+        sh:message "Refunds over $5K require manager approval"
+    ] .

@@ -1,0 +1,10 @@
+flowchart LR
+    A[AI Agent] -->|proposes action| B[Ontology Firewall]
+    B -->|RDF conversion| C[Action Converter]
+    C -->|data graph| D[SHACL Engine]
+    D -->|ontology| E[OWL Loader]
+    D -->|validation| F{Conforms?}
+    F -->|Yes| G[ALLOWED]
+    F -->|No| H[BLOCKED]
+    G --> I[MCP Tool Execution]
+    H --> J[Audit Trail]

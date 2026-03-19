@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-firewall-enterprise-iq"
+version = "0.1.0"
+description = "Deterministic semantic validation for AI agents — the missing layer between Microsoft IQ, ServiceNow, and production"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Pankaj Kumar", email = "badal.aiworld@gmail.com"}
+]
+keywords = ["ontology", "firewall", "shacl", "owl", "mcp", "ai-agents", "enterprise-ai", "microsoft-iq", "servicenow", "deterministic-validation"]
+
+dependencies = [
+    "rdflib>=7.0.0",
+    "pyshacl>=0.25.0",
+    "owlrl>=6.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.27.0",
+    "structlog>=24.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.0.0",
+    "pytest-benchmark>=4.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+[project.scripts]
+ontology-firewall = "ontology_firewall.server.mcp_server:main"
+of-validate = "ontology_firewall.core.firewall:cli_validate"
+of-demo = "scripts.demo:main"
+
+[project.urls]
+Homepage = "https://github.com/cloudbadal007/ontology-firewall-enterprise-iq"
+Documentation = "https://github.com/cloudbadal007/ontology-firewall-enterprise-iq/blob/main/docs/ARCHITECTURE.md"
+Repository = "https://github.com/cloudbadal007/ontology-firewall-enterprise-iq"
+Issues = "https://github.com/cloudbadal007/ontology-firewall-enterprise-iq/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
